@@ -2,92 +2,81 @@
 
 ## Objetivo
 
-Definir a camada de memória da AI Platform do Gestão Aprovada OS, responsável por preservar sinais úteis de curto e longo prazo para melhorar contexto, personalização, continuidade e consistência das respostas.
+Definir como a AI Platform guarda, recupera e organiza memórias úteis para suporte à decisão, personalização e continuidade de contexto no Gestão Aprovada OS.
 
 ## Papel no sistema
 
-A memória não substitui a fonte de verdade do domínio. Ela organiza informação derivada para uso assistido pela IA, respeitando tenant, permissões e escopo.
+A memória é um recurso transversal da AI Platform. Ela não substitui o banco principal nem o Event Bus. Seu papel é armazenar conhecimento resumido, preferências, sinais persistentes e evidências úteis para conversas e automações futuras.
 
 ## Tipos de memória
 
-- memória de curto prazo: contexto da interação atual;
-- memória de médio prazo: resumos operacionais e preferências temporárias;
-- memória de longo prazo: sinais persistentes aprovados para uso recorrente;
-- memória derivada: informações reconstruídas a partir de eventos, documentos e interações.
+- **Curto prazo**: contexto da interação atual.
+- **Médio prazo**: contexto consolidado de uma sessão, conversa ou tarefa.
+- **Longo prazo**: preferências, padrões, resumos e sinais persistentes do usuário ou do tenant.
+- **Derivada**: informações reconstruíveis a partir de eventos, documentos ou registros oficiais.
 
 ## Responsabilidades
 
-- armazenar preferências úteis;
-- manter resumos de conversas e interações;
-- registrar sinais de contexto relevantes;
-- alimentar recomendações e continuidade de atendimento;
-- reduzir repetição de informações já conhecidas;
-- permitir retomada segura de contexto.
+- manter resumos relevantes;
+- registrar preferências e padrões de uso;
+- preservar contexto entre interações;
+- apoiar tool calling e RAG;
+- evitar repetição desnecessária de contexto;
+- permitir recuperação de informações úteis com baixo custo.
 
 ## Não escopo
 
 A memória não deve:
 
-- virar banco de dados genérico da plataforma;
-- guardar tudo sem critério;
-- contornar permissões;
-- substituir o Event Bus, o CRM ou o banco transacional;
-- expor conteúdo sensível sem autorização.
+- agir como fonte única de verdade para dados transacionais;
+- substituir D1, documentos ou eventos oficiais;
+- armazenar conteúdo sensível sem política clara;
+- acumular contexto irrelevante;
+- cruzar tenant ou permissões indevidamente.
 
 ## Regras de design
 
-- Toda memória deve ter origem, escopo e finalidade claros.
-- Preferências e resumos devem ser versionáveis quando fizer sentido.
-- Memória persistente deve ser aprovada por regras de política e contexto.
-- O sistema deve poder descartar memória obsoleta ou incorreta.
-- A memória deve ser consultável e auditável.
+- A memória deve ser segmentada por tenant e, quando necessário, por usuário, conversa ou sessão.
+- O conteúdo armazenado deve ser seletivo e resumido.
+- Sempre que possível, a memória deve apontar para origem verificável.
+- O sistema deve poder limpar, atualizar ou invalidar memórias obsoletas.
+- Memórias persistentes precisam ter política de retenção e versionamento quando aplicável.
 
 ## Estrutura sugerida
 
-Cada item de memória deve considerar:
+A memória pode organizar-se em blocos como:
 
-- tenant;
-- sujeito ou entidade relacionada;
-- tipo de memória;
-- origem;
-- confiança;
-- expiração ou validade;
-- política de uso;
-- timestamp de atualização.
+- preferências do usuário;
+- resumos de conversas;
+- contexto comercial;
+- sinais de intenção;
+- histórico de decisões;
+- preferências de interface;
+- alertas e observações persistentes;
+- referências para documentos e eventos.
 
 ## Integração com o sistema
 
-- **Identity**: identifica o usuário que interage.
-- **Authorization**: define o que pode ser lido ou usado.
-- **Tenant**: delimita o espaço da memória.
-- **Event Bus**: fornece fatos para compor memória derivada.
-- **CRM**: alimenta contexto comercial e histórico de relacionamento.
-- **Communication Hub**: fornece contexto de conversas e follow-ups.
-- **Renderer**: pode exibir memórias e resumos aprovados em cards, painéis ou timelines.
-
-## Uso no Gestão Aprovada OS
-
-A memória deve servir para:
-
-- continuidade de atendimento;
-- personalização de respostas;
-- resumos de conversas e reuniões;
-- acompanhamento de preferências do usuário;
-- apoio a decisões assistidas;
-- redução de contexto repetido em fluxos longos.
+- **Identity**: identifica quem está interagindo.
+- **Authorization**: limita o que pode ser memorizado e recuperado.
+- **Tenant**: isola dados entre empresas.
+- **Event Bus**: alimenta e invalida memória a partir de fatos do sistema.
+- **CRM**: fornece contexto comercial resumido.
+- **Communication Hub**: injeta sinais de conversa e follow-up.
+- **Renderer**: pode exibir memórias como contexto visual ou painéis auxiliares.
 
 ## Observabilidade
 
-Toda leitura ou escrita de memória relevante deve registrar:
+A memória deve ser observável por:
 
-- tenant;
-- usuário ou agente;
-- item afetado;
-- origem;
-- finalidade;
-- resultado;
-- tempo de execução.
+- quantidade por tenant;
+- taxa de uso por tarefa;
+- relevância percebida;
+- tempo de recuperação;
+- custos associados;
+- taxa de atualização e invalidação;
+- risco de memória obsoleta ou duplicada.
 
 ## Critério de adoção
 
-A Memory deve ser implementada desde o início, mas com disciplina forte: apenas sinais úteis, aprovados e rastreáveis devem ser persistidos. Isso evita ruído, custos desnecessários e perda de confiança na IA.
+A memória deve ser usada desde o início, mas com disciplina. Memorizar apenas o que é útil para continuidade, produtividade ou personalização. Memória excessiva é ruído; memória seletiva é vantagem.
