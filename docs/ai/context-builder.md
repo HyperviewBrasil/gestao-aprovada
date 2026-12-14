@@ -14,7 +14,9 @@ O Context Builder reúne apenas o que é necessário para a tarefa atual, respei
 - combinar dados de eventos, CRM, conversas, tarefas e documentos;
 - reduzir ruído e duplicação;
 - preparar contexto para modelos, ferramentas e renderização declarativa;
-- registrar a origem do contexto entregue à IA.
+- registrar a origem do contexto entregue à IA;
+- manter limites claros de tamanho, frescor e confiabilidade;
+- priorizar fontes com maior valor operacional.
 
 ## Não escopo
 
@@ -24,7 +26,8 @@ O Context Builder não deve:
 - substituir o banco de dados ou o Event Bus;
 - ignorar regras de autorização;
 - enviar contexto desnecessário;
-- misturar dados de tenants diferentes.
+- misturar dados de tenants diferentes;
+- inventar dados que não existam em fontes reais.
 
 ## Regras de design
 
@@ -33,6 +36,7 @@ O Context Builder não deve:
 - Fontes devem ser rastreáveis.
 - Resumos e extrações devem poder ser refeitos se necessário.
 - O builder deve favorecer previsibilidade e baixo custo.
+- O contexto final deve ser estável o suficiente para testes e auditoria.
 
 ## Estrutura sugerida
 
@@ -46,7 +50,9 @@ Cada contexto pode incluir:
 - entidades relacionadas;
 - sinais derivados;
 - ferramentas permitidas;
-- limites de uso.
+- limites de uso;
+- fontes consultadas;
+- nível de confiança dos sinais.
 
 ## Integração com o sistema
 
@@ -78,7 +84,8 @@ Toda construção de contexto relevante deve registrar:
 - fontes utilizadas;
 - volume de contexto;
 - tempo de montagem;
-- custo estimado.
+- custo estimado;
+- resultado final entregue ao modelo ou ferramenta.
 
 ## Critério de adoção
 
