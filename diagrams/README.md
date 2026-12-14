@@ -10,7 +10,8 @@ Manter uma representação visual consistente da plataforma para apoiar:
 - comunicação entre times;
 - revisão técnica;
 - onboarding de novos desenvolvedores;
-- documentação de decisões críticas.
+- documentação de decisões críticas;
+- alinhamento entre documentação e implementação.
 
 ## Tipos de diagramas
 
@@ -22,7 +23,8 @@ Manter uma representação visual consistente da plataforma para apoiar:
 - integração com serviços externos;
 - implantação;
 - estados de processo;
-- jornadas de usuário.
+- jornadas de usuário;
+- contratos visuais do Renderer quando necessário.
 
 ## Princípios
 
@@ -31,6 +33,7 @@ Manter uma representação visual consistente da plataforma para apoiar:
 - Evitar misturar muitos domínios no mesmo desenho.
 - Sempre manter o diagrama alinhado com a documentação escrita.
 - Se o comportamento mudar, o diagrama também deve mudar.
+- Quando houver conflito entre texto e diagrama, o diagrama deve ser corrigido ou o texto deve ser atualizado.
 
 ## Padrão recomendado
 
@@ -42,7 +45,8 @@ Cada diagrama deve documentar:
 - fluxos principais;
 - dependências;
 - observações relevantes;
-- data ou referência de versão quando útil.
+- data ou referência de versão quando útil;
+- relação com contratos e decisões associadas.
 
 ## Relação com o sistema
 
@@ -59,7 +63,8 @@ Os diagramas servem de apoio para:
 - IA;
 - renderer;
 - workflows;
-- deployment.
+- deployment;
+- contratos e ADRs.
 
 ## Critério de adoção
 
