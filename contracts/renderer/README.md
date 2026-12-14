@@ -18,6 +18,7 @@ Garantir que toda resposta estruturada consumida pelo Renderer tenha:
 - A IA pode sugerir a interface, mas não controla diretamente o DOM.
 - Componentes devem ser explicitamente versionados quando houver risco de quebra.
 - O contrato precisa funcionar em web, PWA e mobile com a mesma semântica.
+- O contrato visual deve ser estável o suficiente para suportar evolução sem quebrar telas antigas.
 
 ## Estrutura de um contrato
 
@@ -30,7 +31,9 @@ Cada contrato deve documentar:
 - eventos disparados pelo usuário;
 - dados necessários para renderização;
 - fallback quando dados não estiverem disponíveis;
-- compatibilidade e versão.
+- compatibilidade e versão;
+- limitações de layout ou responsividade;
+- observabilidade da interação.
 
 ## Áreas cobertas
 
@@ -41,7 +44,10 @@ Cada contrato deve documentar:
 - calendário e agenda;
 - kanban e pipelines;
 - formulários e ações;
-- painéis pessoais e compartilháveis.
+- painéis pessoais e compartilháveis;
+- modais, drawers e componentes de ação;
+- estados vazios, loading e erro;
+- composição de layouts responsivos.
 
 ## Regras de versão
 
@@ -49,6 +55,7 @@ Cada contrato deve documentar:
 - Mudanças de componente devem respeitar consumidores antigos.
 - Componentes novos devem nascer com documentação de fallback.
 - Atualizações visuais não podem quebrar o contrato sem migração planejada.
+- Mudanças de semântica visual exigem compatibilidade controlada.
 
 ## Relação com o sistema
 
@@ -59,8 +66,19 @@ Os contratos do Renderer servem como base para:
 - visualizações de conversas;
 - páginas do tenant;
 - automações assistidas;
-- web, PWA e mobile.
+- web, PWA e mobile;
+- previews e componentes de design system.
 
 ## Critério de adoção
 
 Qualquer interface que dependa de composição dinâmica deve ser descrita primeiro aqui, antes de virar implementação concreta.
+
+## Exemplo de responsabilidade contratual
+
+Se a IA precisar exibir uma lista de clientes atrasados, o contrato deve informar:
+
+- qual componente será usado;
+- quais campos a lista precisa;
+- qual comportamento esperar em caso de dado ausente;
+- como a ação do usuário volta para o sistema;
+- como essa interação é auditada.
