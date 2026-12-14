@@ -1,6 +1,6 @@
 # API Contracts
 
-Este diretório define contratos estáveis para APIs da plataforma.
+Este diretório define contratos estáveis para APIs da plataforma Gestão Aprovada OS.
 
 ## Objetivo
 
