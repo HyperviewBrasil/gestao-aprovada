@@ -2,114 +2,102 @@
 
 ## Objetivo
 
-Definir o papel dos agentes da AI Platform no Gestão Aprovada OS, incluindo sua capacidade de observar contexto, raciocinar sobre tarefas, acionar ferramentas e colaborar com o usuário sem ultrapassar limites de segurança e autorização.
+Definir como a AI Platform deve operar agentes especializados para executar tarefas, orientar fluxos e apoiar usuários de forma controlada, rastreável e segura dentro do Gestão Aprovada OS.
 
 ## Papel no sistema
 
-Agentes são componentes especializados da AI Platform. Eles não substituem o backend de domínio nem tomam posse de regras de negócio. Eles atuam como orquestradores assistidos para tarefas como:
-
-- triagem de solicitações;
-- resumos operacionais;
-- classificação de intenções;
-- recomendação de próximos passos;
-- execução assistida de fluxos;
-- interação com ferramentas controladas;
-- geração de ações declarativas para o Renderer.
+Os agentes são extensões operacionais da AI Platform. Eles não substituem módulos de domínio; eles coordenam tarefas usando contexto, ferramentas, eventos e contratos bem definidos.
 
 ## Responsabilidades
 
-- interpretar a intenção do usuário;
-- selecionar ferramentas adequadas;
-- manter o foco no objetivo atual;
-- respeitar tenant, contexto e permissões;
-- produzir saídas rastreáveis e auditáveis;
-- pedir confirmação quando a ação for sensível;
-- reduzir esforço manual sem perder controle humano.
+- interpretar intenção do usuário;
+- planejar passos para tarefas assistidas;
+- acionar ferramentas controladas;
+- consultar contexto relevante;
+- produzir recomendações e rascunhos;
+- colaborar com CRM, Communication Hub, Workflow e Renderer;
+- registrar atividade para auditoria e melhoria contínua.
 
 ## Não escopo
 
-Agentes não devem:
+Os agentes não devem:
 
-- agir fora do tenant correto;
-- ignorar autorização;
-- executar ações destrutivas sem confirmação;
-- consultar dados sem fonte verificável;
-- substituir workflows críticos de negócio;
-- inventar estado ou fatos.
+- agir fora do tenant ou das permissões;
+- acessar dados sem mediação;
+- alterar contratos de domínio diretamente;
+- improvisar ações sem ferramenta ou política;
+- substituir fluxos críticos de backend;
+- ocultar a origem das decisões assistidas.
 
 ## Tipos de agentes
 
-A plataforma pode ter diferentes perfis de agentes, como:
-
 - agente de atendimento;
 - agente comercial;
-- agente de análise;
 - agente de resumo;
-- agente de automação;
-- agente de suporte interno;
-- agente de criação declarativa para UI;
-- agente de monitoramento e alerta.
+- agente de classificação;
+- agente de automação assistida;
+- agente de conhecimento;
+- agente de suporte ao renderer.
 
 ## Regras de design
 
-- Cada agente deve ter um propósito explícito.
-- Cada agente deve ter ferramentas permitidas previamente definidas.
-- Cada agente deve ter limites de contexto, custo e risco.
-- Agentes sensíveis devem exigir confirmação humana em operações críticas.
-- O agente deve registrar o motivo das ações executadas.
-- O agente não deve improvisar ações sem contrato ou política.
+- Cada agente deve ter objetivo explícito.
+- Agentes devem operar com ferramentas permitidas e limites claros.
+- Prompts de sistema e instruções devem ser versionados.
+- Saídas relevantes devem ser auditáveis e reprocessáveis.
+- O comportamento do agente precisa ser previsível e testável.
 
 ## Estrutura sugerida
 
-Cada agente deve considerar:
+Cada agente pode definir:
 
 - nome;
 - propósito;
-- tenant ou escopo de atuação;
-- ferramentas autorizadas;
-- entradas aceitas;
+- escopo;
+- ferramentas permitidas;
+- entradas esperadas;
 - saídas esperadas;
-- política de confirmação;
-- limites de custo e latência;
-- métricas de sucesso.
+- limites de ação;
+- critérios de fallback;
+- métricas de qualidade.
 
 ## Integração com o sistema
 
-- **Identity**: identifica quem acionou o agente.
-- **Authorization**: define o que o agente pode fazer.
-- **Tenant**: delimita os dados e o contexto.
-- **Event Bus**: alimenta o agente com sinais do sistema.
-- **CRM**: fornece contexto comercial e histórico.
-- **Communication Hub**: permite interagir com canais externos sob controle.
-- **Workflow Engine**: executa etapas coordenadas com persistência.
-- **Renderer**: exibe respostas estruturadas e ações sugeridas.
+- **Identity**: valida quem invocou o agente.
+- **Authorization**: limita o que o agente pode fazer.
+- **Tenant**: isola dados e comportamento.
+- **Event Bus**: fornece sinais para o agente reagir.
+- **CRM**: oferece contexto comercial e ações de follow-up.
+- **Communication Hub**: permite enviar e acompanhar mensagens.
+- **Workflow**: permite automações assistidas em etapas.
+- **Renderer**: exibe respostas, rascunhos e dashboards gerados pelo agente.
 
 ## Uso no Gestão Aprovada OS
 
-Os agentes devem servir para:
+Os agentes devem ser usados para:
 
-- resumir o dia comercial;
+- responder perguntas com contexto;
+- resumir conversas e reuniões;
+- sugerir próximos passos;
 - classificar mensagens e leads;
-- sugerir follow-up;
-- propor automações;
-- preparar dashboards explicativos;
-- gerar rascunhos de resposta;
-- apoiar operação interna com contexto enxuto e confiável.
+- gerar rascunhos de comunicação;
+- apoiar automações com confirmação humana;
+- produzir estruturas declarativas para UI.
 
 ## Observabilidade
 
-Todo uso relevante de agente deve registrar:
+Toda execução relevante de agente deve registrar:
 
 - tenant;
-- usuário acionador;
-- agente utilizado;
+- usuário solicitante;
+- agente acionado;
 - objetivo;
-- ferramentas chamadas;
-- resultado;
+- ferramentas usadas;
+- fontes consultadas;
 - custo estimado;
-- tempo total;
-- necessidade de confirmação ou não.
+- resultado;
+- tempo de resposta.
 
 ## Critério de adoção
 
-Agentes devem ser introduzidos progressivamente. Começar com poucos agentes bem definidos e expandir apenas quando houver contrato claro, fonte confiável e valor operacional comprovado.
+Os agentes devem ser introduzidos gradualmente, começando pelos casos com valor operacional claro e baixo risco. Sempre que um agente puder causar impacto em dados ou comunicação, a execução deve ser rastreável, aprovada e limitada por política.
