@@ -54,3 +54,7 @@ Cada decisão deve documentar:
 ## Relação com o projeto
 
 Os ADRs são a memória técnica do produto. Eles reduzem ambiguidade, ajudam o Codex a seguir a direção certa e permitem que novas pessoas entendam rapidamente por que certas decisões foram tomadas.
+
+## Critério de adoção
+
+Qualquer decisão que altere uma dependência arquitetural, um contrato central ou uma escolha irreversível deve virar ADR antes da implementação ou no mesmo momento da mudança.
