@@ -46,3 +46,7 @@ Começar com o menor conjunto funcional possível:
 5. R2
 
 Os demais serviços entram por necessidade real, não por antecipação teórica.
+
+## Critério de evolução
+
+Cada novo serviço só deve ser adotado quando houver pelo menos um caso de uso real, um contrato documentado e um impacto claro em custo, latência ou confiabilidade.
